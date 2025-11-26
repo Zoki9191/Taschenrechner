@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      body {
+        font-family: Arial, Helvetica, sans-serif;
+        overflow: hidden;
+      }
+      #zwischenstand {
+        font-size: 1.5rem;
+        text-align: right;
+        height: 2rem;
+      }
+      #eingabe {
+        font-size: 2.5rem;
+        text-align: right;
+        height: 3rem;
+      }
+
+      .grid-container {
+        display: grid;
+        
+        grid-template-columns: auto auto auto auto;
+        gap: 0.5rem;
+      }
+
+      .grid-item {
+        font-size: 2rem;
+        height: 5rem;
+        color: rgb(202, 134, 7);
+        background-color: rgb(65, 63, 61);
+        border-radius: 30px;
+        box-shadow: 10px 10px 50px rgb(230, 233, 206);
+        width: 70px;
+        height: 50px;
+        border: solid 1px orange;
+      }
+
+      #list {
+        width: 15rem;
+        font-size: 2rem;
+        padding: 1rem;
+        border-left: solid 1px orange;
+        height: 100vh;
+        text-align: right;
+        overflow-y: auto;
+    }
+
+
+      .wrapper{
+        display: flex;
+      }
+
+      .calculator{
+        flex: 1;
+        padding-right: 1rem;
+      }
+
+    
+
+    </style>
+    <script>
+        let currentInput = 0;
+        let previousInput = 0;
+        let operator = "+";
+        let liste = "";
+
+        function number(zahl){
+            if(operator === "="){
+            
+              previousInput = 0;
+              currentInput = 0;
+              operator = "+";
+              updatePreviousInput("");
+              updateCurrentInput(currentInput);
+            }
+
+
+            console.log(currentInput);
+            currentInput = currentInput * 10 + zahl;
+            console.log(currentInput);
+            updateCurrentInput(currentInput);
+
+        }
+         
+        function add(){
+            performOperator();
+            operator = '+';
+            updatePreviousInput(previousInput + operator);
+       
+
+        }
+
+
+        function subtract(){
+            performOperator();
+            operator = '-';
+            updatePreviousInput(previousInput + operator);
+         
+        }
+        function multiply(){
+            performOperator();
+            operator = '*';
+            updatePreviousInput(previousInput + operator);
+       
+        }
+
+        function divide() {
+            performOperator();
+            operator = '/';
+            updatePreviousInput(previousInput + operator);
+         
+        }
+        function enter(){
+            performOperator();
+            operator = '=';
+            updatePreviousInput(previousInput + operator);
+            updateCurrentInput(previousInput);
+         
+        }
+
+
+        function performOperator(){
+            let currentResult = 0;
+            if(operator ==="+"){
+                currentResult = previousInput + currentInput;
+            } else if(operator === "-"){
+              currentResult = previousInput - currentInput;
+            } else if(operator === "*" ) {
+              currentResult = previousInput * currentInput;
+            } else if(operator === "/") {
+              currentResult = previousInput / currentInput;
+            }
+            if(operator !=="="){
+
+            let ListString = "<p class=abc>" + previousInput + operator + currentInput + "=" + currentResult + "</p>";
+            liste = ListString + liste;
+            updateList();
+
+            previousInput = currentResult;
+
+           }
+            currentInput = 0;
+            updateCurrentInput(currentInput);
+          }
+        
+        function clearCalculator(){
+          currentInput = 0;
+          previousInput = 0;
+          operator = "+";
+          liste ="";
+          updateCurrentInput("");
+          updatePreviousInput("");
+          updateList();
+
+        }
+
+        function updateCurrentInput(text){
+            document.getElementById("eingabe").innerHTML = text;
+        }
+
+        function updatePreviousInput(text){
+            document.getElementById("zwischenstand").innerHTML = text;
+        }
+       
+        function updateList(){
+          document.getElementById("list").innerHTML = liste;
+
+        }
+
+    </script>
+
+  </head>
+  <body>
+    <div class="wrapper">
+      <div class="calculator">
+    <div id="zwischenstand"></div>
+    <div id="eingabe"></div>
+    <div class="grid-container">
+        <button class="grid-item" onclick="number(7)">7</button>
+        <button class="grid-item" onclick="number(8)">8</button>
+        <button class="grid-item" onclick="number(9)">9</button>
+        <button class="grid-item" onclick="divide()">/</button>
+        <button class="grid-item" onclick="number(4)">4</button>
+        <button class="grid-item" onclick="number(5)">5</button>
+        <button class="grid-item" onclick="number(6)">6</button>
+        <button class="grid-item" onclick="multiply()">*</button>
+        <button class="grid-item" onclick="number(1)">1</button>
+        <button class="grid-item" onclick="number(2)">2</button>
+        <button class="grid-item" onclick="number(3)">3</button>
+        <button class="grid-item" onclick="subtract()">-</button>
+        <button class="grid-item" onclick="clearCalculator()">CE</button>
+        <button class="grid-item" onclick="number(0)">0</button>
+        <button class="grid-item" onclick="enter()">=</button>
+        <button class="grid-item" onclick="add()">+</button>
+     </div>
+    </div>
+    <div id="list">1</div>
+  </body>
+</html>
